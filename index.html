@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doceria Rejane</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <svg class="logo" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="150" cy="150" r="145" fill="#f9dede"/>
+                    <path id="wavy-border" fill="none" stroke="#5c2d2d" stroke-width="3"/>
+                    <text x="150" y="100" text-anchor="middle" font-family="'Georgia', 'Times New Roman', serif" font-size="20" fill="#5c2d2d" letter-spacing="7" font-weight="normal">DOCERIA</text>
+                    <text x="150" y="172" text-anchor="middle" font-family="'Georgia', 'Times New Roman', serif" font-size="60" fill="#5c2d2d" font-weight="bold" font-style="italic">Rejane</text>
+                    <text x="150" y="207" text-anchor="middle" font-family="'Georgia', 'Times New Roman', serif" font-size="13" fill="#5c2d2d" letter-spacing="2.5">DOCES FINOS &amp; GOURMET</text>
+                </svg>
+            </div>
+        </header>
+
+        <div class="layout">
+        <div class="layout-esquerda">
+
+        <div>
+        <h2 class="section-title">Cardapio Individual</h2>
+        <div class="menu-grid" id="menuGrid"></div>
+        </div>
+
+        <div>
+        <h2 class="section-title">Cento de Brigadeiros <span class="badge-desconto">10% OFF</span></h2>
+        <div class="cento-section cento-section-compacta">
+            <div class="cento-compacto-topo">
+                <h3>Monte seu Cento</h3>
+                <p class="subtitle">Abra a tela de sabores e monte 100 brigadeiros com 10% OFF.</p>
+            </div>
+            <div class="cento-compacto-status">
+                <div class="cento-compacto-status-item">
+                    <span>Selecionados</span>
+                    <strong id="centoCompactContador">0 / 100</strong>
+                </div>
+                <div class="cento-compacto-status-item">
+                    <span>Total</span>
+                    <strong id="centoCompactTotal">R$ 0,00</strong>
+                </div>
+            </div>
+            <button class="cento-open-btn" id="centoOpenBtn" type="button" onclick="abrirCentoModal()">
+                Selecionar Sabores
+            </button>
+        </div>
+        </div>
+
+        </div><!-- layout-esquerda -->
+        <div class="cart-section">
+            <h2>Seu Pedido</h2>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-total" id="cartTotal"></div>
+
+            <div class="finalizar-section" id="finalizarSection" style="display:none">
+
+                <!-- Contato -->
+                <div class="form-bloco">
+                    <h3>Dados de Contato</h3>
+                    <div class="form-grid">
+                        <div class="form-campo">
+                            <label for="clienteNome">Nome completo</label>
+                            <input type="text" id="clienteNome" placeholder="Seu nome">
+                            <div class="form-erro" id="erroNome"></div>
+                        </div>
+                        <div class="form-campo">
+                            <label for="clienteTelefone">WhatsApp / Telefone</label>
+                            <input type="tel" id="clienteTelefone" placeholder="(00) 00000-0000" oninput="mascaraTelefone(this)">
+                            <div class="form-erro" id="erroTelefone"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tipo de entrega -->
+                <div class="form-bloco">
+                    <h3>Tipo de Entrega</h3>
+                    <div class="entrega-opcoes">
+                        <label class="entrega-opcao" id="opcaoRetirada">
+                            <input type="radio" name="tipoEntrega" value="retirada" onchange="alternarEntrega()">
+                            <div class="entrega-opcao-conteudo">
+                                <span class="entrega-icone">&#128205;</span>
+                                <div>
+                                    <strong>Retirada no local</strong>
+                                    <span>Retire na nossa loja</span>
+                                </div>
+                            </div>
+                        </label>
+                        <label class="entrega-opcao" id="opcaoDelivery">
+                            <input type="radio" name="tipoEntrega" value="delivery" onchange="alternarEntrega()">
+                            <div class="entrega-opcao-conteudo">
+                                <span class="entrega-icone">&#128663;</span>
+                                <div>
+                                    <strong>Delivery</strong>
+                                    <span>Entregamos no seu endereÃ§o</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="form-erro" id="erroEntrega"></div>
+                </div>
+
+                <!-- EndereÃ§o (delivery) -->
+                <div class="form-bloco" id="enderecoBloco" style="display:none">
+                    <h3>EndereÃ§o de Entrega</h3>
+                    <div class="form-grid">
+                        <div class="form-campo form-campo-wide">
+                            <label for="endRua">Rua / Avenida</label>
+                            <input type="text" id="endRua" placeholder="Ex: Rua das Flores">
+                            <div class="form-erro" id="erroRua"></div>
+                        </div>
+                        <div class="form-campo">
+                            <label for="endNumero">NÃºmero</label>
+                            <input type="text" id="endNumero" placeholder="Ex: 123">
+                            <div class="form-erro" id="erroNumero"></div>
+                        </div>
+                        <div class="form-campo">
+                            <label for="endComplemento">Complemento</label>
+                            <input type="text" id="endComplemento" placeholder="Apto, bloco... (opcional)">
+                        </div>
+                        <div class="form-campo">
+                            <label for="endBairro">Bairro</label>
+                            <input type="text" id="endBairro" placeholder="Ex: Centro">
+                            <div class="form-erro" id="erroBairro"></div>
+                        </div>
+                        <div class="form-campo">
+                            <label for="endCidade">Cidade</label>
+                            <input type="text" id="endCidade" placeholder="Ex: SÃ£o Paulo">
+                            <div class="form-erro" id="erroCidade"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agendamento -->
+                <div class="form-bloco" id="agendamentoSection">
+                    <h3 id="agendamentoTitulo">Agendar Retirada</h3>
+                    <p class="agendamento-hint">Atendemos de segunda a sÃ¡bado, das 9h Ã s 18h. Pedidos com pelo menos 1 dia de antecedÃªncia.</p>
+                    <div class="agendamento-campos">
+                        <div class="form-campo">
+                            <label for="dataRetirada">Data</label>
+                            <input type="date" id="dataRetirada" onchange="validarAgendamento()">
+                            <div class="form-erro" id="erroData"></div>
+                        </div>
+                        <div class="form-campo">
+                            <label for="horarioRetirada">HorÃ¡rio</label>
+                            <select id="horarioRetirada" onchange="validarAgendamento()">
+                                <option value="">Selecione o horÃ¡rio</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                                <option value="18:00">18:00</option>
+                            </select>
+                            <div class="form-erro" id="erroHorario"></div>
+                        </div>
+                    </div>
+                    <div class="agendamento-confirmado" id="agendamentoConfirmado" style="display:none">
+                        &#10003; Agendado para <span id="agendamentoTexto"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="checkout-btn" id="checkoutBtn" onclick="finalizarPedido()">Finalizar Pedido</button>
+        </div>
+        </div><!-- layout -->
+    </div>
+
+    <div class="notification" id="notification"></div>
+    <div class="resumo-modal-overlay" id="resumoModalOverlay" style="display:none" onclick="fecharResumoPedido(event)">
+        <div class="resumo-modal" role="dialog" aria-modal="true" aria-labelledby="resumoTitulo">
+            <button class="resumo-modal-close" type="button" onclick="fecharResumoPedido()">&#10005;</button>
+            <h3 id="resumoTitulo">Resumo do Pedido</h3>
+            <div class="resumo-modal-body" id="resumoModalBody"></div>
+            <button class="resumo-modal-btn" type="button" onclick="fecharResumoPedido()">Fechar</button>
+        </div>
+    </div>
+
+    <div class="cento-modal-overlay" id="centoModalOverlay" style="display:none" onclick="fecharCentoModal(event)">
+        <div class="cento-modal" role="dialog" aria-modal="true" aria-labelledby="centoModalTitulo">
+            <button class="cento-modal-close" type="button" onclick="fecharCentoModal()">&#10005;</button>
+            <h3 id="centoModalTitulo">Monte seu Cento <span class="badge-desconto">10% OFF</span></h3>
+            <p class="subtitle">Escolha 100 brigadeiros entre os sabores disponÃ­veis e adicione ao pedido.</p>
+
+            <div class="cento-sabores" id="centoSabores"></div>
+
+            <div class="cento-resumo">
+                <div class="cento-resumo-linha">
+                    <span>Brigadeiros selecionados:</span>
+                    <span class="cento-contador" id="centoContador">0 / 100</span>
+                </div>
+                <div id="centoListaResumo"></div>
+                <div class="cento-resumo-total">
+                    <span>Total do cento:</span>
+                    <span id="centoTotalValor">R$ 0,00</span>
+                </div>
+            </div>
+
+            <button class="add-cento-btn" id="addCentoBtn" onclick="adicionarCentoAoCarrinho()" disabled>
+                Adicionar Cento ao Pedido
+            </button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        (function() {
+            var cx = 150, cy = 150, r = 133, waves = 18, amp = 10;
+            var pts = [];
+            var steps = waves * 20;
+            for (var i = 0; i <= steps; i++) {
+                var angle = (i / steps) * 2 * Math.PI - Math.PI / 2;
+                var wave = amp * Math.sin(i / steps * waves * 2 * Math.PI);
+                var rr = r + wave;
+                pts.push((cx + rr * Math.cos(angle)).toFixed(2) + ',' + (cy + rr * Math.sin(angle)).toFixed(2));
+            }
+            document.getElementById('wavy-border').setAttribute('d', 'M' + pts.join('L') + 'Z');
+        })();
+    </script>
+</body>
+</html>

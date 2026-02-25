@@ -1,0 +1,21 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="150" cy="150" r="145" fill="#f9dede"/>
+    <path id="wavy-border" fill="none" stroke="#5c2d2d" stroke-width="3"/>
+    <text x="150" y="100" text-anchor="middle" font-family="'Georgia', 'Times New Roman', serif" font-size="20" fill="#5c2d2d" letter-spacing="7" font-weight="normal">DOCERIA</text>
+    <text x="150" y="172" text-anchor="middle" font-family="'Georgia', 'Times New Roman', serif" font-size="60" fill="#5c2d2d" font-weight="bold" font-style="italic">Rejane</text>
+    <text x="150" y="207" text-anchor="middle" font-family="'Georgia', 'Times New Roman', serif" font-size="13" fill="#5c2d2d" letter-spacing="2.5">DOCES FINOS &amp; GOURMET</text>
+    <script type="text/javascript"><![CDATA[
+        (function() {
+            var cx = 150, cy = 150, r = 133, waves = 18, amp = 10;
+            var pts = [];
+            var steps = waves * 20;
+            for (var i = 0; i <= steps; i++) {
+                var angle = (i / steps) * 2 * Math.PI - Math.PI / 2;
+                var wave = amp * Math.sin(i / steps * waves * 2 * Math.PI);
+                var rr = r + wave;
+                pts.push((cx + rr * Math.cos(angle)).toFixed(2) + ',' + (cy + rr * Math.sin(angle)).toFixed(2));
+            }
+            document.getElementById('wavy-border').setAttribute('d', 'M' + pts.join('L') + 'Z');
+        })();
+    ]]></script>
+</svg>
